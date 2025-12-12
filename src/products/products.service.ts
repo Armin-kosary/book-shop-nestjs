@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Product } from './entities/product.entity';
-import { AddProductDto } from './dto/add.product.dto';
+import { AddProductDto, UpdateProductDto } from './dto/add.product.dto';
 
 @Injectable()
 export class ProductsService {
@@ -22,5 +22,9 @@ export class ProductsService {
 
     getProductById(id: number): Promise<Product | null>{
         return this.productRepository.findOneByOrFail({id: id})
+    }
+
+    updateProductById(id: number, UpdateProductDto: UpdateProductDto): Promise<object>{
+        return this.productRepository.update({id: id}, UpdateProductDto)
     }
 }

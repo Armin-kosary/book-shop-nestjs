@@ -8,3 +8,11 @@ export class AddProductDto{
     price: number
         
 }
+
+export class UpdateProductDto{
+    @IsString()
+    name
+
+    @IsNumber()
+    price
+}

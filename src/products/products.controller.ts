@@ -1,6 +1,6 @@
-import { Body, Controller, Get, Param, Post, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, ValidationPipe } from '@nestjs/common';
 import { ProductsService } from './products.service';
-import { AddProductDto } from './dto/add.product.dto';
+import { AddProductDto, UpdateProductDto } from './dto/add.product.dto';
 
 @Controller('products')
 export class ProductsController {
@@ -17,7 +17,12 @@ export class ProductsController {
     }
 
     @Get(':id')
-    getProductById(@Param('id') productId){
+    getProductById(@Param('id', ParseIntPipe) productId){
         return this.productService.getProductById(productId)
+    }
+
+    @Put('update/:id')
+    updateProductById(@Param('id', ParseIntPipe) productId: number, @Body(ValidationPipe) updateProductDto: UpdateProductDto){
+        return this.productService.updateProductById(productId, updateProductDto)
     }
 }
