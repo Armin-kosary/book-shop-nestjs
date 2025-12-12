@@ -8,15 +8,19 @@ import { AddProductDto } from './dto/add.product.dto';
 export class ProductsService {
     constructor(
         @InjectRepository(Product)
-        private userRepository: Repository<Product>
+        private productRepository: Repository<Product>
     ){}
 
     addNewProduct(addProductDto: AddProductDto): Promise<Product>{
-        const newProduct = this.userRepository.create(addProductDto)
-        return this.userRepository.save(newProduct)
+        const newProduct = this.productRepository.create(addProductDto)
+        return this.productRepository.save(newProduct)
     }
 
     getAllProducts(): Promise<Product[]>{
-        return this.userRepository.find()
+        return this.productRepository.find()
+    }
+
+    getProductById(id: number): Promise<Product | null>{
+        return this.productRepository.findOneByOrFail({id: id})
     }
 }

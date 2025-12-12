@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, ValidationPipe } from '@nestjs/common';
 import { ProductsService } from './products.service';
 import { AddProductDto } from './dto/add.product.dto';
 
@@ -14,5 +14,10 @@ export class ProductsController {
     @Get('list')
     productsList(){
         return this.productService.getAllProducts()
+    }
+
+    @Get(':id')
+    getProductById(@Param('id') productId){
+        return this.productService.getProductById(productId)
     }
 }
