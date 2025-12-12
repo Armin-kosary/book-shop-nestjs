@@ -15,4 +15,8 @@ export class ProductsService {
         const newProduct = this.userRepository.create(addProductDto)
         return this.userRepository.save(newProduct)
     }
+
+    getAllProducts(): Promise<Product[]>{
+        return this.userRepository.find()
+    }
 }
